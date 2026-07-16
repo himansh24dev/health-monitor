@@ -3,49 +3,27 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Phone, MessageCircle, MapPin, Clock, Send, CheckCircle2, Mail } from "lucide-react";
-
-const services = [
-  "Day Care Staff",
-  "Night Care Staff",
-  "Day & Night Care",
-  "Hospital Bed (Rent/Sale)",
-  "Oxygen Concentrator (Rent/Sale)",
-  "Wheelchair (Rent/Sale)",
-  "Other Equipment",
-  "Other / General Enquiry",
-];
+import { useLanguage } from "@/components/LanguageProvider";
 
 const contactInfo = [
   {
     icon: Phone,
-    label: "Call Us",
-    value: "+91 81689 43407",
     href: "tel:+918168943407",
-    sub: "Available 24 hours, 7 days",
     gradient: "from-blue-500 to-blue-600",
   },
   {
     icon: MessageCircle,
-    label: "WhatsApp",
-    value: "Chat on WhatsApp",
     href: "https://wa.me/918168943407",
-    sub: "Quick responses guaranteed",
     gradient: "from-emerald-500 to-green-600",
   },
   {
     icon: Mail,
-    label: "Email",
-    value: "nvnsharmaji@gmail.com",
     href: "mailto:nvnsharmaji@gmail.com",
-    sub: "We reply within a few hours",
     gradient: "from-violet-500 to-purple-600",
   },
   {
     icon: MapPin,
-    label: "Based In",
-    value: "Kurukshetra, Haryana",
     href: "#areas",
-    sub: "Serving 4+ cities nearby",
     gradient: "from-orange-500 to-amber-500",
   },
 ];
@@ -57,6 +35,7 @@ export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", service: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { t } = useLanguage();
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -81,14 +60,13 @@ export default function Contact() {
         >
           <div className="inline-flex items-center gap-2 bg-blue-50 dark:bg-blue-900/30 border border-blue-100 dark:border-blue-800 rounded-full px-4 py-2 mb-4 sm:mb-5">
             <Phone className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            <span className="text-xs sm:text-sm font-semibold text-blue-700 dark:text-blue-400">Get In Touch</span>
+            <span className="text-xs sm:text-sm font-semibold text-blue-700 dark:text-blue-400">{t.contact.eyebrow}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-800 dark:text-white mb-4 sm:mb-5">
-            We're Here When You Need Us
+            {t.contact.title}
           </h2>
           <p className="text-base sm:text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Don't wait — every hour matters when a loved one needs care.
-            Reach out and we'll respond as quickly as possible.
+            {t.contact.description}
           </p>
         </motion.div>
 
@@ -103,9 +81,10 @@ export default function Contact() {
           >
             {contactInfo.map((info, i) => {
               const Icon = info.icon;
+              const content = t.contact.info[i];
               return (
                 <motion.a
-                  key={info.label}
+                  key={content.label}
                   href={info.href}
                   target={info.href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
@@ -120,12 +99,12 @@ export default function Contact() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-[10px] sm:text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-0.5">
-                      {info.label}
+                      {content.label}
                     </p>
                     <p className="font-semibold text-slate-800 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-sm sm:text-base truncate">
-                      {info.value}
+                      {content.value}
                     </p>
-                    <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5 hidden sm:block">{info.sub}</p>
+                    <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5 hidden sm:block">{content.sub}</p>
                   </div>
                 </motion.a>
               );
@@ -140,11 +119,10 @@ export default function Contact() {
             >
               <div className="flex items-center gap-3 mb-2 sm:mb-3">
                 <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-blue-200" />
-                <span className="font-semibold text-sm sm:text-base">We Never Close</span>
+                <span className="font-semibold text-sm sm:text-base">{t.contact.neverCloseTitle}</span>
               </div>
               <p className="text-blue-100 text-xs sm:text-sm leading-relaxed">
-                Our team is reachable 24 hours a day, 7 days a week — including
-                weekends and holidays. Because health emergencies don't wait.
+                {t.contact.neverCloseText}
               </p>
             </motion.div>
           </motion.div>
@@ -166,34 +144,33 @@ export default function Contact() {
                 <div className="w-14 h-14 sm:w-16 sm:h-16 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-5">
                   <CheckCircle2 className="w-8 h-8 sm:w-9 sm:h-9 text-emerald-600 dark:text-emerald-400" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white mb-3">Message Received!</h3>
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white mb-3">{t.contact.successTitle}</h3>
                 <p className="text-slate-500 dark:text-slate-400 mb-5 sm:mb-6 max-w-sm mx-auto text-sm sm:text-base">
-                  Thank you for reaching out. Our team will contact you very shortly.
-                  For urgent needs, please call us directly.
+                  {t.contact.successText}
                 </p>
                 <a
                   href="tel:+918168943407"
                   className="inline-flex items-center gap-2 bg-blue-600 text-white font-semibold px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl hover:bg-blue-700 transition-colors text-sm sm:text-base"
                 >
                   <Phone className="w-4 h-4" />
-                  Call Now
+                  {t.common.callNow}
                 </a>
               </motion.div>
             ) : (
               <>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-white mb-5 sm:mb-7">Send us a message</h3>
+                <h3 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-white mb-5 sm:mb-7">{t.contact.formTitle}</h3>
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
                     <div>
                       <label className="block text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mb-1.5">
-                        Your Name <span className="text-red-400">*</span>
+                        {t.contact.nameLabel} <span className="text-red-400">*</span>
                       </label>
                       <input type="text" name="name" required value={form.name} onChange={handleChange}
-                        placeholder="e.g. Ramesh Sharma" className={inputClass} />
+                        placeholder={t.contact.namePlaceholder} className={inputClass} />
                     </div>
                     <div>
                       <label className="block text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mb-1.5">
-                        Phone Number <span className="text-red-400">*</span>
+                        {t.contact.phoneLabel} <span className="text-red-400">*</span>
                       </label>
                       <input type="tel" name="phone" required value={form.phone} onChange={handleChange}
                         placeholder="+91 98765 43210" className={inputClass} />
@@ -202,20 +179,20 @@ export default function Contact() {
 
                   <div>
                     <label className="block text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mb-1.5">
-                      Service Required
+                      {t.contact.serviceLabel}
                     </label>
                     <select name="service" value={form.service} onChange={handleChange} className={inputClass}>
-                      <option value="">Select a service...</option>
-                      {services.map((s) => <option key={s} value={s}>{s}</option>)}
+                      <option value="">{t.contact.servicePlaceholder}</option>
+                      {t.contact.serviceOptions.map((s, index) => <option key={s} value={index}>{s}</option>)}
                     </select>
                   </div>
 
                   <div>
                     <label className="block text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mb-1.5">
-                      Message / Details
+                      {t.contact.messageLabel}
                     </label>
                     <textarea name="message" rows={4} value={form.message} onChange={handleChange}
-                      placeholder="Tell us about the patient, their condition, care duration needed, or any other details..."
+                      placeholder={t.contact.messagePlaceholder}
                       className={`${inputClass} resize-none`} />
                   </div>
 
@@ -230,15 +207,15 @@ export default function Contact() {
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
                         </svg>
-                        Sending...
+                        {t.contact.sending}
                       </>
                     ) : (
-                      <><Send className="w-4 h-4" />Send Message</>
+                      <><Send className="w-4 h-4" />{t.contact.send}</>
                     )}
                   </button>
 
                   <p className="text-xs text-slate-400 dark:text-slate-500 text-center">
-                    For urgent care, call directly at{" "}
+                    {t.contact.urgentPrefix}{" "}
                     <a href="tel:+918168943407" className="text-blue-500 font-medium hover:underline">
                       +91 81689 43407
                     </a>

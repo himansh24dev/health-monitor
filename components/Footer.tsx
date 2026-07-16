@@ -1,15 +1,15 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Heart, Phone, MessageCircle, MapPin, Mail, ArrowUp } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const quickLinks = [
-  { label: "Day Care Staff", href: "#services" },
-  { label: "Night Care Staff", href: "#services" },
-  { label: "Day & Night Care", href: "#services" },
-  { label: "Hospital Equipment", href: "#products" },
-  { label: "Why Choose Us", href: "#why-us" },
-  { label: "Contact Us", href: "#contact" },
+  { href: "#services" },
+  { href: "#services" },
+  { href: "#services" },
+  { href: "#products" },
+  { href: "#why-us" },
+  { href: "#contact" },
 ];
 
 const cities = [
@@ -21,7 +21,17 @@ const cities = [
   "Ambala",
 ];
 
+const servicePills = [
+  "bg-orange-500/20 text-orange-300 border-orange-500/20",
+  "bg-blue-500/20 text-blue-300 border-blue-500/20",
+  "bg-emerald-500/20 text-emerald-300 border-emerald-500/20",
+  "bg-violet-500/20 text-violet-300 border-violet-500/20",
+  "bg-rose-500/20 text-rose-300 border-rose-500/20",
+];
+
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="bg-slate-900 text-white">
       {/* Top CTA strip */}
@@ -29,9 +39,9 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <p className="font-bold text-base sm:text-lg">Need care today?</p>
+              <p className="font-bold text-base sm:text-lg">{t.footer.ctaTitle}</p>
               <p className="text-blue-100 text-xs sm:text-sm">
-                Our team is available 24/7 — don't hesitate to call.
+                {t.footer.ctaText}
               </p>
             </div>
             <div className="flex gap-2 sm:gap-3 flex-wrap w-full sm:w-auto">
@@ -40,7 +50,7 @@ export default function Footer() {
                 className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-white text-blue-700 font-semibold px-4 sm:px-5 py-2.5 rounded-xl hover:bg-blue-50 transition-colors text-sm"
               >
                 <Phone className="w-4 h-4" />
-                Call Now
+                {t.common.callNow}
               </a>
               <a
                 href="https://wa.me/918168943407"
@@ -49,7 +59,7 @@ export default function Footer() {
                 className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white font-semibold px-4 sm:px-5 py-2.5 rounded-xl transition-colors text-sm"
               >
                 <MessageCircle className="w-4 h-4" />
-                WhatsApp
+                {t.common.whatsapp}
               </a>
             </div>
           </div>
@@ -67,12 +77,11 @@ export default function Footer() {
               </div>
               <div>
                 <span className="font-bold text-base text-white block">VEDROCARE</span>
-                <span className="text-[10px] text-slate-400 tracking-wide">Caring For You</span>
+                <span className="text-[10px] text-slate-400 tracking-wide">{t.common.brandTagline}</span>
               </div>
             </a>
             <p className="text-slate-400 text-sm leading-relaxed mb-6">
-              Professional home healthcare services in Kurukshetra and neighbouring
-              districts. Trusted by over 1000 families since our founding.
+              {t.footer.description}
             </p>
             <div className="flex flex-col gap-2.5 text-sm text-slate-400">
               <a
@@ -99,17 +108,17 @@ export default function Footer() {
           {/* Quick Links */}
           <div>
             <h4 className="font-bold text-white mb-5 text-sm uppercase tracking-wider">
-              Quick Links
+              {t.footer.quickLinksTitle}
             </h4>
             <ul className="space-y-2.5">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
+              {quickLinks.map((link, index) => (
+                <li key={`${link.href}-${index}`}>
                   <a
                     href={link.href}
                     className="text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 group"
                   >
                     <span className="w-1 h-1 rounded-full bg-blue-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    {link.label}
+                    {t.footer.quickLinks[index]}
                   </a>
                 </li>
               ))}
@@ -119,7 +128,7 @@ export default function Footer() {
           {/* Service Areas */}
           <div>
             <h4 className="font-bold text-white mb-5 text-sm uppercase tracking-wider">
-              Service Areas
+              {t.footer.areasTitle}
             </h4>
             <ul className="space-y-2.5">
               {cities.map((city) => (
@@ -139,31 +148,25 @@ export default function Footer() {
           {/* Our Services */}
           <div>
             <h4 className="font-bold text-white mb-5 text-sm uppercase tracking-wider">
-              Our Services
+              {t.footer.servicesTitle}
             </h4>
             <div className="space-y-3">
-              {[
-                { label: "Day Care Staff", color: "bg-orange-500/20 text-orange-300 border-orange-500/20" },
-                { label: "Night Care Staff", color: "bg-blue-500/20 text-blue-300 border-blue-500/20" },
-                { label: "24/7 Care", color: "bg-emerald-500/20 text-emerald-300 border-emerald-500/20" },
-                { label: "Equipment Rental", color: "bg-violet-500/20 text-violet-300 border-violet-500/20" },
-                { label: "Equipment Sale", color: "bg-rose-500/20 text-rose-300 border-rose-500/20" },
-              ].map((s) => (
+              {t.footer.services.map((service, index) => (
                 <span
-                  key={s.label}
-                  className={`inline-block text-xs font-medium px-3 py-1.5 rounded-full border mr-2 mb-1 ${s.color}`}
+                  key={service}
+                  className={`inline-block text-xs font-medium px-3 py-1.5 rounded-full border mr-2 mb-1 ${servicePills[index]}`}
                 >
-                  {s.label}
+                  {service}
                 </span>
               ))}
             </div>
             <div className="mt-6 p-4 bg-white/5 rounded-2xl border border-white/8">
               <p className="text-xs text-slate-400 mb-3 leading-relaxed">
-                Available 24 hours a day, 365 days a year.
+                {t.footer.availabilityText}
               </p>
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-xs text-emerald-400 font-medium">Available Right Now</span>
+                <span className="text-xs text-emerald-400 font-medium">{t.footer.availableNow}</span>
               </div>
             </div>
           </div>
@@ -172,15 +175,14 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-white/8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 text-sm text-center sm:text-left">
-            © {new Date().getFullYear()} VEDROCARE. All rights reserved.
-            Serving Haryana with compassionate care.
+            © {new Date().getFullYear()} VEDROCARE. {t.footer.copyrightSuffix}
           </p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="flex items-center gap-2 text-sm text-slate-400 hover:text-white border border-white/10 hover:border-white/30 px-4 py-2 rounded-xl transition-all duration-300 hover:-translate-y-0.5"
           >
             <ArrowUp className="w-4 h-4" />
-            Back to Top
+            {t.footer.backToTop}
           </button>
         </div>
       </div>

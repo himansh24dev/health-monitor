@@ -2,21 +2,24 @@
 
 import { motion } from "framer-motion";
 import { Star, Shield, Clock, MapPin, ChevronDown, ArrowRight } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const stats = [
-  { value: "1000+", label: "Families Served" },
-  { value: "24/7", label: "Always Available" },
-  { value: "4+", label: "Cities Covered" },
-  { value: "9+", label: "Years of Trust" },
+  { value: "1000+" },
+  { value: "24/7" },
+  { value: "4+" },
+  { value: "9+" },
 ];
 
 const trust = [
-  { icon: Shield, label: "Verified & Trained Staff" },
-  { icon: Clock, label: "24/7 Availability" },
-  { icon: MapPin, label: "Local & Trusted" },
+  { icon: Shield },
+  { icon: Clock },
+  { icon: MapPin },
 ];
 
 export default function Hero() {
+  const { t } = useLanguage();
+
   return (
     <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-gradient-to-br from-[#071a35] via-[#0d2b57] to-[#0e3d3a]">
       {/* Ambient blobs — clipped to viewport */}
@@ -54,7 +57,7 @@ export default function Hero() {
             ))}
           </div>
           <span className="text-white/80 text-xs sm:text-sm font-medium">
-            Trusted by 1000+ families across Haryana
+            {t.hero.badge}
           </span>
         </motion.div>
 
@@ -65,9 +68,9 @@ export default function Hero() {
           transition={{ duration: 0.75, delay: 0.1 }}
           className="text-[1.85rem] sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-6xl font-bold text-white leading-[1.15] mb-4 sm:mb-6 max-w-3xl"
         >
-          Care for Your Loved Ones —{" "}
+          {t.hero.title} -{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-emerald-400 animate-gradient-x">
-            When They Need It Most
+            {t.hero.titleAccent}
           </span>
         </motion.h1>
 
@@ -78,9 +81,7 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="text-base sm:text-lg md:text-xl text-white/65 leading-relaxed mb-7 sm:mb-10 max-w-2xl"
         >
-          Professional day care &amp; night care staff for patients and the elderly, plus
-          hospital equipment on rent or purchase — delivered right to your doorstep in
-          Kurukshetra, Karnal, Pehowa, Kaithal and neighbouring areas.
+          {t.hero.description}
         </motion.p>
 
         {/* CTAs */}
@@ -94,14 +95,14 @@ export default function Hero() {
             href="#services"
             className="btn-primary group flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-blue-500/35 text-sm sm:text-base"
           >
-            Explore Services
+            {t.hero.primaryCta}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
           <a
             href="#contact"
             className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 backdrop-blur-sm border border-white/25 text-white font-semibold px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl transition-all duration-300 hover:scale-105 text-sm sm:text-base"
           >
-            Contact Us Today
+            {t.hero.secondaryCta}
           </a>
         </motion.div>
 
@@ -112,10 +113,10 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.4 }}
           className="flex flex-wrap gap-3 sm:gap-5"
         >
-          {trust.map(({ icon: Icon, label }) => (
-            <div key={label} className="flex items-center gap-2 text-white/65">
+          {trust.map(({ icon: Icon }, index) => (
+            <div key={t.hero.trust[index]} className="flex items-center gap-2 text-white/65">
               <Icon className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-              <span className="text-xs sm:text-sm font-medium">{label}</span>
+              <span className="text-xs sm:text-sm font-medium">{t.hero.trust[index]}</span>
             </div>
           ))}
         </motion.div>
@@ -132,7 +133,7 @@ export default function Hero() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
             {stats.map((stat, i) => (
               <motion.div
-                key={stat.label}
+                key={stat.value}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.7 + i * 0.1, duration: 0.5 }}
@@ -141,7 +142,7 @@ export default function Hero() {
                 <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-0.5 sm:mb-1">
                   {stat.value}
                 </div>
-                <div className="text-xs sm:text-sm text-white/50 tracking-wide">{stat.label}</div>
+                <div className="text-xs sm:text-sm text-white/50 tracking-wide">{t.hero.stats[i]}</div>
               </motion.div>
             ))}
           </div>

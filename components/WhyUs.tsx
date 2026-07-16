@@ -13,65 +13,48 @@ import {
   MapPin,
   Star,
 } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const stats = [
-  { icon: Users, value: 1000, suffix: "+", label: "Families Served" },
-  { icon: TrendingUp, value: 9, suffix: "+ Yrs", label: "of Trusted Service" },
-  { icon: MapPin, value: 4, suffix: "+", label: "Cities Covered" },
-  { icon: Star, value: 50, suffix: "+", label: "Trained Caregivers" },
+  { icon: Users, value: 1000, suffix: "+" },
+  { icon: TrendingUp, value: 9, suffix: "+ Yrs" },
+  { icon: MapPin, value: 4, suffix: "+" },
+  { icon: Star, value: 50, suffix: "+" },
 ];
 
 const reasons = [
   {
     icon: BadgeCheck,
-    title: "Verified & Trained Staff",
-    description:
-      "Every caregiver undergoes background checks, skill training, and periodic re-evaluation. You get professionals who are qualified — and deeply caring.",
     color: "text-blue-600",
     bg: "bg-blue-50",
     border: "border-blue-100",
   },
   {
     icon: Clock,
-    title: "24/7 Reachable",
-    description:
-      "Health emergencies don't follow office hours. Our team is reachable around the clock — for new bookings, urgent requests, or simply to check on your loved one.",
     color: "text-emerald-600",
     bg: "bg-emerald-50",
     border: "border-emerald-100",
   },
   {
     icon: ShieldCheck,
-    title: "Transparent & Affordable",
-    description:
-      "No hidden charges. No surprises. We believe quality healthcare should be accessible — so we keep pricing honest, clear, and fair for every family.",
     color: "text-violet-600",
     bg: "bg-violet-50",
     border: "border-violet-100",
   },
   {
     icon: Zap,
-    title: "Quick Deployment",
-    description:
-      "We understand urgency. In most cases, we can place a trained caregiver at your home within hours of your first call. Because waiting isn't always an option.",
     color: "text-orange-600",
     bg: "bg-orange-50",
     border: "border-orange-100",
   },
   {
     icon: PhoneCall,
-    title: "Ongoing Support",
-    description:
-      "From onboarding to daily check-ins, we stay connected with you and your family. Our coordinators ensure every caregiver is performing — and that you're happy.",
     color: "text-rose-600",
     bg: "bg-rose-50",
     border: "border-rose-100",
   },
   {
     icon: MapPin,
-    title: "Local & Community-Rooted",
-    description:
-      "We're from Kurukshetra and we serve our own community. We understand the culture, the language, and the care expectations of families in this region.",
     color: "text-teal-600",
     bg: "bg-teal-50",
     border: "border-teal-100",
@@ -109,6 +92,8 @@ function Counter({ target, suffix }: { target: number; suffix: string }) {
 }
 
 export default function WhyUs() {
+  const { t } = useLanguage();
+
   return (
     <section id="why-us" className="py-12 md:py-20 lg:py-24 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 relative overflow-hidden">
       {/* Ambient glow */}
@@ -128,17 +113,16 @@ export default function WhyUs() {
         >
           <div className="inline-flex items-center gap-2 bg-white/8 border border-white/15 rounded-full px-4 py-2 mb-4 sm:mb-5">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span className="text-xs sm:text-sm font-semibold text-emerald-300">Why VEDROCARE</span>
+            <span className="text-xs sm:text-sm font-semibold text-emerald-300">{t.whyUs.eyebrow}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 sm:mb-5">
-            Why Families{" "}
+            {t.whyUs.title}{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
-              Trust Us
+              {t.whyUs.titleAccent}
             </span>
           </h2>
           <p className="text-base sm:text-lg text-white/55 max-w-2xl mx-auto leading-relaxed">
-            Because when your loved one's health is at stake, you deserve more than a service —
-            you deserve a team that genuinely cares.
+            {t.whyUs.description}
           </p>
         </motion.div>
 
@@ -148,7 +132,7 @@ export default function WhyUs() {
             const Icon = stat.icon;
             return (
               <motion.div
-                key={stat.label}
+                key={t.whyUs.stats[i]}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -161,7 +145,7 @@ export default function WhyUs() {
                 <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1">
                   <Counter target={stat.value} suffix={stat.suffix} />
                 </div>
-                <div className="text-xs sm:text-sm text-white/50">{stat.label}</div>
+                <div className="text-xs sm:text-sm text-white/50">{t.whyUs.stats[i]}</div>
               </motion.div>
             );
           })}
@@ -171,9 +155,10 @@ export default function WhyUs() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {reasons.map((reason, i) => {
             const Icon = reason.icon;
+            const content = t.whyUs.reasons[i];
             return (
               <motion.div
-                key={reason.title}
+                key={content.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -183,8 +168,8 @@ export default function WhyUs() {
                 <div className={`w-10 h-10 sm:w-12 sm:h-12 ${reason.bg} rounded-xl sm:rounded-2xl flex items-center justify-center mb-4 sm:mb-5`}>
                   <Icon className={`w-5 h-5 sm:w-6 sm:h-6 ${reason.color}`} />
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-white mb-2 sm:mb-3">{reason.title}</h3>
-                <p className="text-xs sm:text-sm text-white/55 leading-relaxed">{reason.description}</p>
+                <h3 className="text-base sm:text-lg font-bold text-white mb-2 sm:mb-3">{content.title}</h3>
+                <p className="text-xs sm:text-sm text-white/55 leading-relaxed">{content.description}</p>
               </motion.div>
             );
           })}
