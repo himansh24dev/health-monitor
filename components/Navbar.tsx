@@ -78,7 +78,7 @@ export default function Navbar() {
               <span className={`font-bold text-base block transition-colors duration-300 ${
                 scrolled ? "text-slate-800 dark:text-white" : "text-white"
               }`}>
-                Health Monitor
+                VEDROCARE
               </span>
               <span className={`text-[10px] tracking-wide transition-colors duration-300 ${
                 scrolled ? "text-slate-400 dark:text-slate-500" : "text-blue-200"

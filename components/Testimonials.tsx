@@ -9,7 +9,7 @@ const testimonials = [
     city: "Kurukshetra",
     relation: "Daughter of patient",
     stars: 5,
-    text: "My father had a paralysis attack and we were completely lost. Health Monitor arranged a trained night-care attendant within the same evening. The caregiver was so patient and kind — it felt like she genuinely cared for him, not just doing a job. I can sleep at night now. I cannot thank them enough.",
+    text: "My father had a paralysis attack and we were completely lost. VEDROCARE arranged a trained night-care attendant within the same evening. The caregiver was so patient and kind — it felt like she genuinely cared for him, not just doing a job. I can sleep at night now. I cannot thank them enough.",
     initials: "SS",
     gradient: "from-blue-500 to-blue-600",
   },
@@ -18,7 +18,7 @@ const testimonials = [
     city: "Karnal",
     relation: "Son of elderly parent",
     stars: 5,
-    text: "We hired a day-care attendant for my 80-year-old mother when I had to travel for work. The staff was professional, well-trained, and my mother actually enjoyed the company. The hospital bed they provided on rent was also top quality. Highly recommend Health Monitor to anyone in the region.",
+    text: "We hired a day-care attendant for my 80-year-old mother when I had to travel for work. The staff was professional, well-trained, and my mother actually enjoyed the company. The hospital bed they provided on rent was also top quality. Highly recommend VEDROCARE to anyone in the region.",
     initials: "RV",
     gradient: "from-emerald-500 to-teal-600",
   },
@@ -27,7 +27,7 @@ const testimonials = [
     city: "Pehowa",
     relation: "Wife of patient",
     stars: 5,
-    text: "My husband needed an oxygen concentrator urgently after his surgery. Health Monitor delivered and set it up within hours of my call. Their team explained everything clearly and was available on the phone whenever I had questions. Transparent pricing, no hidden costs. Truly a reliable service.",
+    text: "My husband needed an oxygen concentrator urgently after his surgery. VEDROCARE delivered and set it up within hours of my call. Their team explained everything clearly and was available on the phone whenever I had questions. Transparent pricing, no hidden costs. Truly a reliable service.",
     initials: "PG",
     gradient: "from-violet-500 to-purple-600",
   },
@@ -36,7 +36,7 @@ const testimonials = [
     city: "Kaithal",
     relation: "Family of elderly patient",
     stars: 5,
-    text: "We tried two other services before Health Monitor and the difference is night and day. Their caregivers are actually trained — not just random attendants. The coordinator stays in touch and follows up regularly. For anyone in Kaithal looking for home care, this is the one to call.",
+    text: "We tried two other services before VEDROCARE and the difference is night and day. Their caregivers are actually trained — not just random attendants. The coordinator stays in touch and follows up regularly. For anyone in Kaithal looking for home care, this is the one to call.",
     initials: "HG",
     gradient: "from-rose-500 to-pink-600",
   },
@@ -115,7 +115,7 @@ export default function Testimonials() {
           className="text-center mt-10 sm:mt-12"
         >
           <p className="text-slate-500 dark:text-slate-400 text-sm mb-4">
-            Join hundreds of families across Haryana who trust Health Monitor.
+            Join hundreds of families across Haryana who trust VEDROCARE.
           </p>
           <a
             href="#contact"

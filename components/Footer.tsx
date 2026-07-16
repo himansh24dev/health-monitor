@@ -66,7 +66,7 @@ export default function Footer() {
                 <Heart className="w-5 h-5 text-white fill-white" />
               </div>
               <div>
-                <span className="font-bold text-base text-white block">Health Monitor</span>
+                <span className="font-bold text-base text-white block">VEDROCARE</span>
                 <span className="text-[10px] text-slate-400 tracking-wide">Caring For You</span>
               </div>
             </a>
@@ -172,7 +172,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-white/8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 text-sm text-center sm:text-left">
-            © {new Date().getFullYear()} Health Monitor. All rights reserved.
+            © {new Date().getFullYear()} VEDROCARE. All rights reserved.
             Serving Haryana with compassionate care.
           </p>
           <button

@@ -128,7 +128,7 @@ export default function WhyUs() {
         >
           <div className="inline-flex items-center gap-2 bg-white/8 border border-white/15 rounded-full px-4 py-2 mb-4 sm:mb-5">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span className="text-xs sm:text-sm font-semibold text-emerald-300">Why Health Monitor</span>
+            <span className="text-xs sm:text-sm font-semibold text-emerald-300">Why VEDROCARE</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 sm:mb-5">
             Why Families{" "}
